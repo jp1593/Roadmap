@@ -109,8 +109,22 @@ def insertNodeBT(rootNode, newNode):
             else: 
                 root.value.rightChild = newNode
                 return "Succesfully inserted"
-             
-        
+
+def getDeepestNode(rootNode): 
+    if not rootNode: 
+        return None
+    customQueue = queue.Queue()
+    customQueue.enqueue(rootNode)
+    deepestNode = None
+    while not customQueue.isEmpty(): 
+        current = customQueue.dequeue()
+        deepestNode = current
+        if current.value.leftChild is not None: 
+            customQueue.enqueue(current.value.leftChild)
+        if current.value.rightChild is not None: 
+            customQueue.enqueue(current.value.rightChild)
+    return deepestNode.value
+                
 print("--- Search-Node ---")
 print(searchNode(newBT, "Hot"))
 print()
@@ -119,3 +133,7 @@ print()
 newNode = TreeNode("Coca-Cola")
 print(insertNodeBT(newBT, newNode))
 levelOrderTraversal(newBT)
+
+# Find deepest Node
+deepstNode = getDeepestNode(newBT)
+print("DEEPEST", deepstNode.data)
