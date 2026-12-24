@@ -91,8 +91,31 @@ def searchNode(rootNode, nodeValue):
                 customQueue.enqueue(root.value.rightChild)
         return "Value not found in tree"
     
- 
+def insertNodeBT(rootNode, newNode): 
+    if not rootNode: 
+        return newNode 
+    else: 
+        customQueue = queue.Queue()
+        customQueue.enqueue(rootNode)
+        while not customQueue.isEmpty(): 
+            root = customQueue.dequeue()
+            if root.value.leftChild is not None:
+                customQueue.enqueue(root.value.leftChild)
+            else: 
+                root.value.leftChild = newNode
+                return "Succesfully inserted"
+            if root.value.rightChild is not None:
+                customQueue.enqueue(root.value.rightChild)
+            else: 
+                root.value.rightChild = newNode
+                return "Succesfully inserted"
+             
+        
 print("--- Search-Node ---")
 print(searchNode(newBT, "Hot"))
 print()
 
+# Node addition to btree
+newNode = TreeNode("Coca-Cola")
+print(insertNodeBT(newBT, newNode))
+levelOrderTraversal(newBT)
