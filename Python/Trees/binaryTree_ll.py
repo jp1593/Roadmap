@@ -168,7 +168,8 @@ def deleteNodeBT(rootNode, targetNode):
                 customQueue.enqueue(current.value.leftChild)
             if current.value.rightChild is not None: 
                 customQueue.enqueue(current.value.rightChild)
-        return "Faile to delete"
+        return "Failed to delete"
+
 
 print("--- Search-Node ---")
 print(searchNode(newBT, "Hot"))
