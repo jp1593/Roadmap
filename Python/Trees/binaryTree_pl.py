@@ -39,8 +39,14 @@ class BinaryTree:
         print(self.customList[index])
         self.inOrderTraversal((2*index)+1)
 
-        
-         
+    def postOrderTraversal(self, index): 
+        if index <= 0: 
+            return
+        if index > self.lastUsedIndex: 
+            return 
+        self.postOrderTraversal(2*index)
+        self.postOrderTraversal((2*index)+1)
+        print(self.customList[index])
 
 newBT = BinaryTree(8)
 newBT.insertNode("Drinks")
@@ -53,3 +59,6 @@ print("Preorder Traversal:")
 newBT.preOrderTraversal(1)
 print("\nInOrder Traversal:")
 newBT.inOrderTraversal(1)
+print("\npostOrder Traversal:")
+newBT.postOrderTraversal(1)
+
