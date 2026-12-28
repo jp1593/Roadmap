@@ -169,7 +169,15 @@ def deleteNodeBT(rootNode, targetNode):
             if current.value.rightChild is not None: 
                 customQueue.enqueue(current.value.rightChild)
         return "Failed to delete"
-
+    
+def deleteBT(rootNode): 
+    if rootNode is None: 
+        return "Binary Tree don't exist"
+    else: 
+        rootNode.data = None
+        rootNode.leftChild = None
+        rootNode.rightChild = None
+        return "BT has been deleted"
 
 print("--- Search-Node ---")
 print(searchNode(newBT, "Hot"))
@@ -191,4 +199,8 @@ print("DEEPEST:", deepstNode.data)
 
 # Erase Node in BTree
 deleteNodeBT(newBT, "Tea")
+levelOrderTraversal(newBT)
+
+# Erase hole Binary Tree
+deleteBT(newBT)
 levelOrderTraversal(newBT)
