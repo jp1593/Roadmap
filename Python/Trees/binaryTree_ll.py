@@ -153,7 +153,22 @@ def deleteDeepestNode(rootNode, dNode):
 
 def deleteNodeBT(rootNode, targetNode): 
     if not rootNode: 
-        return "Binary Tree is empty"
+        return "Binary Tree don't exist"
+    else: 
+        customQueue = queue.Queue()
+        customQueue.enqueue(rootNode)
+        while not customQueue.isEmpty(): 
+            current = customQueue.dequeue()
+            if current.value.data == targetNode: 
+                deepestNode = getDeepestNode(rootNode)
+                current.value.data = deepestNode.data
+                deleteDeepestNode(rootNode, deepestNode)
+                return "Node has successfuly being deleted"
+            if current.value.leftChild is not None: 
+                customQueue.enqueue(current.value.leftChild)
+            if current.value.rightChild is not None: 
+                customQueue.enqueue(current.value.rightChild)
+        return "Faile to delete"
 
 print("--- Search-Node ---")
 print(searchNode(newBT, "Hot"))
@@ -169,6 +184,10 @@ deepstNode = getDeepestNode(newBT)
 print("DEEPEST:", deepstNode.data)
 
 # Erase deepest Node
-newNode = getDeepestNode(newBT)
-deleteDeepestNode(newBT, newNode)
+# newNode = getDeepestNode(newBT)
+# deleteDeepestNode(newBT, newNode)
+# levelOrderTraversal(newBT)
+
+# Erase Node in BTree
+deleteNodeBT(newBT, "Tea")
 levelOrderTraversal(newBT)
