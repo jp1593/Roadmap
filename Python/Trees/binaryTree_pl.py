@@ -48,6 +48,12 @@ class BinaryTree:
         self.postOrderTraversal((2*index)+1)
         print(self.customList[index])
 
+    def levelOrderTraversal(self): 
+        if self.lastUsedIndex == 0: 
+            return "Binary Tree is empty" 
+        for i in range(1, self.lastUsedIndex+1): 
+            print(self.customList[i]) 
+
 newBT = BinaryTree(8)
 newBT.insertNode("Drinks")
 newBT.insertNode("Hot")
@@ -61,4 +67,6 @@ print("\nInOrder Traversal:")
 newBT.inOrderTraversal(1)
 print("\npostOrder Traversal:")
 newBT.postOrderTraversal(1)
+print("\nlevelOrder Traversal:")
+newBT.levelOrderTraversal()
 
