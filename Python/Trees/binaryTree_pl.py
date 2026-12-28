@@ -6,12 +6,23 @@ class BinaryTree:
         self.lastUsedIndex = 0 
         self.maxSize = size 
 
-def insertNode(self, value): 
-    if self.lastUsedIndex + 1 >= self.maxSize: 
-        return "Binary Tree is full" 
-    self.customList[self.lastUsedIndex+1] = value
-    self.lastUsedIndex += 1
-    return "Node has been added"
+    def insertNode(self, value): 
+        if self.lastUsedIndex + 1 >= self.maxSize: 
+            return "Binary Tree is full" 
+        self.customList[self.lastUsedIndex+1] = value
+        self.lastUsedIndex += 1
+        return "Node has been added"
+
+    def searchNode(self, targetNode): 
+        if self.lastUsedIndex == 0: 
+            return "Binary Tree is empty"
+        for i in range(1, self.lastUsedIndex+1): 
+            if self.customList[i] == targetNode: 
+                return "Target Node is in the Binary Tree"
+        return "Target Node is not in the Binary Tree"
+
+
+         
 
 newBT = BinaryTree(8)
 newBT.insertNode("Drinks")
@@ -19,3 +30,4 @@ newBT.insertNode("Hot")
 newBT.insertNode("Cold")
 newBT.insertNode("Coffe")
 newBT.insertNode("Tea")
+newBT.searchNode("Tea")
