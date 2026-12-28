@@ -21,14 +21,24 @@ class BinaryTree:
                 return "Target Node is in the Binary Tree"
         return "Target Node is not in the Binary Tree"
 
-    def preorderTraversal(self, index): 
+    def preOrderTraversal(self, index): 
         if index <= 0: 
             return
         if index > self.lastUsedIndex: 
             return 
         print(self.customList[index])
-        self.preorderTraversal(2*index)
-        self.preorderTraversal((2*index)+1)
+        self.preOrderTraversal(2*index)
+        self.preOrderTraversal((2*index)+1)
+
+    def inOrderTraversal(self, index): 
+        if index <= 0: 
+            return
+        if index > self.lastUsedIndex: 
+            return 
+        self.inOrderTraversal(2*index)
+        print(self.customList[index])
+        self.inOrderTraversal((2*index)+1)
+
         
          
 
@@ -39,4 +49,7 @@ newBT.insertNode("Cold")
 newBT.insertNode("Coffe")
 newBT.insertNode("Tea")
 newBT.searchNode("Tea")
-newBT.preorderTraversal(1)
+print("Preorder Traversal:")
+newBT.preOrderTraversal(1)
+print("\nInOrder Traversal:")
+newBT.inOrderTraversal(1)
