@@ -100,7 +100,11 @@ def deleteNode(rootNode, nodeValue):
         rootNode.rightChild = deleteNode(rootNode.righChild, temp.data)
     return rootNode
 
-
+def deleteBST(rootNode): 
+    rootNode.data = None
+    rootNode.leftChild = None 
+    rootNode.rightChild = None
+    return "BST has been deleted"
 
 
 newBST = BSTNode(None)
@@ -126,4 +130,8 @@ print(f"\nSearch Node Output:", searchNode(newBST, 20))
 
 deleteNode(newBST, 100) 
 print("\nAfter delete:")
+levelOrderTraversal(newBST)
+
+deleteBST(newBST)
+print("\nAfter full delete:")
 levelOrderTraversal(newBST)
