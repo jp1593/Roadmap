@@ -77,6 +77,32 @@ def minValue(bstNode):
         current = current.leftChild
     return current
 
+def deleteNode(rootNode, nodeValue): 
+    if rootNode is None: 
+        return rootNode
+    if nodeValue < rootNode.data: 
+        rootNode.leftChild = deleteNode(rootNode.leftChild, nodeValue)
+    elif nodeValue > rootNode.data: 
+        rootNode.rightChild = deleteNode(rootNode.rightChild, nodeValue)
+    else: 
+        if rootNode.leftChild is None: 
+            temp = rootNode.rightChild 
+            rootNode = None 
+            return temp
+        
+        if rootNode.rightChild is None: 
+            temp = rootNode.leftChild 
+            rootNode = None 
+            return temp
+
+        temp = minValue(rootNode.rightChild)
+        rootNode.data = temp.data 
+        rootNode.rightChild = deleteNode(rootNode.righChild, temp.data)
+    return rootNode
+
+
+
+
 newBST = BSTNode(None)
 insertNode(newBST, 70)
 insertNode(newBST, 50)
@@ -97,3 +123,7 @@ print("\nLevelOrder Traversal:")
 levelOrderTraversal(newBST)
 
 print(f"\nSearch Node Output:", searchNode(newBST, 20))
+
+deleteNode(newBST, 100) 
+print("\nAfter delete:")
+levelOrderTraversal(newBST)
