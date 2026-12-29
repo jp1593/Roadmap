@@ -62,7 +62,14 @@ def levelOrderTraversal(rootNode):
         if current.value.rightChild is not None: 
             customQueue.enqueue(current.value.rightChild)
     
-
+def searchNode(rootNode, targetValue):
+    if not rootNode:
+        return "Node not found"
+    if rootNode.data == targetValue:
+        return "Node has been found"
+    if targetValue <= rootNode.data:
+        return searchNode(rootNode.leftChild, targetValue)
+    return searchNode(rootNode.rightChild, targetValue)
 
 
 
@@ -84,3 +91,5 @@ print("\npostOrder Traversal:")
 postOrderTraversal(newBST)
 print("\nLevelOrder Traversal:")
 levelOrderTraversal(newBST)
+
+print(f"\nSearch Node Output:", searchNode(newBST, 20))
