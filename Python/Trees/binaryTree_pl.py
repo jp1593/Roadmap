@@ -65,7 +65,10 @@ class BinaryTree:
                 return "Node has been successfully deleted"
         return "Node not found"
 
-
+    def deleteBT(self): 
+        self.customList = None
+        self.lastUsedIndex = 0
+        return "BT has been deleted"
 
 newBT = BinaryTree(8)
 newBT.insertNode("Drinks")
@@ -87,4 +90,8 @@ newBT.levelOrderTraversal()
 newBT.deleteNode("Tea")
 print("\nAfter deletion:")
 newBT.levelOrderTraversal()
+
+# Binary Tree deletion
+print(newBT.deleteBT())
+print(newBT.levelOrderTraversal())
 
