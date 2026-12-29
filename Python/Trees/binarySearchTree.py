@@ -1,3 +1,10 @@
+import sys
+import os
+
+# This part is required to set the path for the usage of the custom Queue created time before
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+import Queue.LinkedList_Queue as queue
 
 class BSTNode: 
     def __init__(self, data):
@@ -42,6 +49,21 @@ def postOrderTraversal(rootNode):
     postOrderTraversal(rootNode.rightChild)
     print(rootNode.data)
 
+def levelOrderTraversal(rootNode): 
+    if not rootNode: 
+        return 
+    customQueue = queue.Queue()
+    customQueue.enqueue(rootNode)
+    while not customQueue.isEmpty(): 
+        current = customQueue.dequeue()
+        print(current.value.data)
+        if current.value.leftChild is not None: 
+            customQueue.enqueue(current.value.leftChild)
+        if current.value.rightChild is not None: 
+            customQueue.enqueue(current.value.rightChild)
+    
+
+
 
 
 newBST = BSTNode(None)
@@ -60,3 +82,5 @@ print("\nInOrder Traversal:")
 inOrderTraversal(newBST)
 print("\npostOrder Traversal:")
 postOrderTraversal(newBST)
+print("\nLevelOrder Traversal:")
+levelOrderTraversal(newBST)
