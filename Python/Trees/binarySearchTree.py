@@ -27,6 +27,14 @@ def preOrderTraversal(rootNode):
     preOrderTraversal(rootNode.leftChild)
     preOrderTraversal(rootNode.rightChild)
 
+def inOrderTraversal(rootNode): 
+    if not rootNode: 
+        return 
+    inOrderTraversal(rootNode.leftChild)
+    print(rootNode.data)
+    inOrderTraversal(rootNode.rightChild)
+
+
 newBST = BSTNode(None)
 insertNode(newBST, 70)
 insertNode(newBST, 50)
@@ -37,4 +45,7 @@ insertNode(newBST, 80)
 insertNode(newBST, 100)
 insertNode(newBST, 20)
 insertNode(newBST, 40)
+print("\nPreOrder Traversal:")
 preOrderTraversal(newBST)
+print("\nInOrder Traversal:")
+inOrderTraversal(newBST)
