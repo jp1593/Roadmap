@@ -20,6 +20,21 @@ def insertNode(rootNode, nodeValue):
             insertNode(rootNode.rightChild, nodeValue)
     return "Node succesfully inserted"
 
+def preOrderTraversal(rootNode): 
+    if not rootNode: 
+        return 
+    print(rootNode.data)
+    preOrderTraversal(rootNode.leftChild)
+    preOrderTraversal(rootNode.rightChild)
+
 newBST = BSTNode(None)
 insertNode(newBST, 70)
+insertNode(newBST, 50)
+insertNode(newBST, 90)
+insertNode(newBST, 30)
 insertNode(newBST, 60)
+insertNode(newBST, 80)
+insertNode(newBST, 100)
+insertNode(newBST, 20)
+insertNode(newBST, 40)
+preOrderTraversal(newBST)
