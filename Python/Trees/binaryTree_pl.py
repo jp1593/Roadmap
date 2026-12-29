@@ -54,6 +54,19 @@ class BinaryTree:
         for i in range(1, self.lastUsedIndex+1): 
             print(self.customList[i]) 
 
+    def deleteNode(self, targetValue): 
+        if self.lastUsedIndex == 0: 
+            return "Binary Tree is empty"
+        for i in range(1, self.lastUsedIndex+1): 
+            if self.customList[i] == targetValue: 
+                self.customList[i] = self.customList[self.lastUsedIndex]
+                self.customList[self.lastUsedIndex] = None
+                self.lastUsedIndex -= 1
+                return "Node has been successfully deleted"
+        return "Node not found"
+
+
+
 newBT = BinaryTree(8)
 newBT.insertNode("Drinks")
 newBT.insertNode("Hot")
@@ -68,5 +81,10 @@ newBT.inOrderTraversal(1)
 print("\npostOrder Traversal:")
 newBT.postOrderTraversal(1)
 print("\nlevelOrder Traversal:")
+newBT.levelOrderTraversal()
+
+#Node deletion
+newBT.deleteNode("Tea")
+print("\nAfter deletion:")
 newBT.levelOrderTraversal()
 
