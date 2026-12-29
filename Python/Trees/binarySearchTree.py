@@ -71,7 +71,11 @@ def searchNode(rootNode, targetValue):
         return searchNode(rootNode.leftChild, targetValue)
     return searchNode(rootNode.rightChild, targetValue)
 
-
+def minValue(bstNode): 
+    current = bstNode
+    while current.leftChild is not None: 
+        current = current.leftChild
+    return current
 
 newBST = BSTNode(None)
 insertNode(newBST, 70)
