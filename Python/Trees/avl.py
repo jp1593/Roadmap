@@ -49,4 +49,19 @@ def levelOrderTraversal(rootNode):
             if root.value.rightChild is not None: 
                 customQueue.enqueue(root.value.rightChild)
 
+def searchNode(rootNode, targetValue): 
+    if rootNode.data == targetValue: 
+        print("Value has been found")
+    elif targetValue < rootNode.data: 
+        if rootNode.leftChild.data == targetValue: 
+            print("Value has been found")
+        else: 
+            searchNode(rootNode.leftChild, targetValue)
+    else: 
+        if rootNode.rightChild.data == targetValue: 
+            print("Value has been found")
+        else: 
+            searchNode(rootNode.rightChild, targetValue)
+
+
 newAVL = AVLNode(10)
